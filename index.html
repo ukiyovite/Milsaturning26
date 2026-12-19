@@ -42,7 +42,8 @@ body::after{content:"";position:fixed;inset:0;z-index:30;pointer-events:none;opa
 .world.pre{display:block;visibility:hidden}.world.on{display:block;visibility:visible}
 h1{font-style:italic;font-weight:400;font-size:clamp(54px,17vw,150px);line-height:.92;letter-spacing:-.02em;margin:0 auto 12px;padding:0 0 .14em;text-align:center;background:linear-gradient(180deg,#2a1c26 10%,#6b3f55 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .bar{height:2px;width:130px;background:linear-gradient(90deg,#ff9a7a,#ee5d93,#b9a3d6);margin:0 auto 36px;box-shadow:0 0 18px rgba(238,93,147,.6)}
-.spread{display:grid;gap:26px 14px;grid-template-columns:1fr 1fr;grid-template-areas:"a b" "paper paper" "c d" "e f";align-items:start}
+.spread{display:grid;gap:26px 14px;grid-template-columns:1fr 1fr;grid-template-areas:"a a" "b c" "paper paper" "d e" "f f";align-items:start}
+.a,.f{justify-self:center;width:74%}
 .a{grid-area:a}.b{grid-area:b}.c{grid-area:c}.d{grid-area:d}.e{grid-area:e}.f{grid-area:f}
 .paper{grid-area:paper;position:relative;background:rgba(255,250,246,.88);border:1px solid var(--line);padding:34px 26px 30px;box-shadow:0 24px 44px rgba(90,40,60,.16)}
 .paper::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:3px;background:linear-gradient(90deg,#ff9a7a,#ee5d93,#b9a3d6)}
@@ -61,10 +62,13 @@ h1{font-style:italic;font-weight:400;font-size:clamp(54px,17vw,150px);line-heigh
 .world.on .stk{opacity:1}
 @media (min-width:900px){
  .spread{grid-template-columns:230px 1fr 230px;grid-template-areas:"a paper b" "c paper d" "e paper f";gap:30px 34px}
+ .a,.f{width:auto;justify-self:stretch}
  .c{margin-top:24px}.d{margin-top:-8px}.f{margin-top:30px}
  .paper{padding:48px 46px 44px}
 }
 .sub{text-align:center;font-style:italic;color:var(--dim);margin:-22px 0 30px;font-size:22px}
+.sep{display:flex;align-items:center;gap:14px;margin:34px 0 22px;color:var(--dim);font-style:italic;font-size:22px}
+.sep::before,.sep::after{content:"";flex:1;height:1px;background:var(--line)}
 .wish{text-align:center;font-style:italic;font-size:28px;line-height:1.2;color:var(--pink);margin:26px 0 0;padding-top:20px;border-top:1px dashed var(--line)}
 .bunt{position:absolute;top:0;left:50%;width:100vw;margin-left:-50vw;height:64px;z-index:4;pointer-events:none;filter:drop-shadow(0 4px 5px rgba(90,40,60,.18))}
 #cf{position:fixed;inset:0;width:100%;height:100%;z-index:22;pointer-events:none}
@@ -127,9 +131,9 @@ h1{font-style:italic;font-weight:400;font-size:clamp(54px,17vw,150px);line-heigh
   <div class="spread">
     <figure class="pol fly a" style="--d:1.1s;--r:-4deg;--tx:6px;--ty:10px"><span class="tape"></span><div class="ph" data-src="bertiga.jpg" tabindex="0" role="button" aria-label="Photo">tap to add<br>a photo</div></figure>
     <figure class="pol fly b" style="--d:1.25s;--r:3deg;--tx:-4px;--ty:-6px"><span class="tape"></span><div class="ph" data-src="puput-milsa.jpg" tabindex="0" role="button" aria-label="Photo">tap to add<br>a photo</div></figure>
-    <figure class="pol fly c" style="--d:1.4s;--r:4deg;--tx:8px;--ty:-14px"><span class="tape"></span><div class="ph" data-src="milsa.jpg" tabindex="0" role="button" aria-label="Photo">tap to add<br>a photo</div></figure>
-    <figure class="pol fly d" style="--d:1.55s;--r:-3deg;--tx:-8px;--ty:10px"><span class="tape"></span><div class="ph" data-src="adel-milsa.jpg" tabindex="0" role="button" aria-label="Photo">tap to add<br>a photo</div></figure>
-    <figure class="pol fly e" style="--d:1.7s;--r:-2deg;--tx:12px;--ty:-6px"><span class="tape"></span><div class="ph" data-src="bertiga2.jpg" tabindex="0" role="button" aria-label="Photo">tap to add<br>a photo</div></figure>
+    <figure class="pol fly c" style="--d:1.4s;--r:4deg;--tx:8px;--ty:-14px"><span class="tape"></span><div class="ph" data-src="adel-milsa.jpg" tabindex="0" role="button" aria-label="Photo">tap to add<br>a photo</div></figure>
+    <figure class="pol fly d" style="--d:1.55s;--r:-3deg;--tx:-8px;--ty:10px"><span class="tape"></span><div class="ph" data-src="bertiga2.jpg" tabindex="0" role="button" aria-label="Photo">tap to add<br>a photo</div></figure>
+    <figure class="pol fly e" style="--d:1.7s;--r:-2deg;--tx:12px;--ty:-6px"><span class="tape"></span><div class="ph" data-src="milsa.jpg" tabindex="0" role="button" aria-label="Photo">tap to add<br>a photo</div></figure>
     <figure class="pol fly f" style="--d:1.85s;--r:5deg;--tx:-10px;--ty:0px"><span class="tape"></span><div class="ph" data-src="puput-milsa2.jpg" tabindex="0" role="button" aria-label="Photo">tap to add<br>a photo</div></figure>
     <article class="paper fly" style="--d:.8s">
       <h2>dear pica,</h2>
@@ -139,6 +143,7 @@ h1{font-style:italic;font-weight:400;font-size:clamp(54px,17vw,150px);line-heigh
       <p>I hope this year brings you people who deserve your standards, and enough snacks that you never have to choose.</p>
       <p lang="id">P.S. Salah satu kado dari kita itu mukenah. Masyaallah, amal jariyah. Jadi gue bisa makan babi dan minum-minum sepuasnya kan?</p>
       <p class="from">Puput</p>
+      <div class="sep">and from adel</div>
       <p>Happy 26th birthday Picaaaa! 🥳🥰</p>
       <p>I hope 26 treats you kindly and brings you closer to everything you've been wishing for, even the things you haven't said out loud yet 🤗</p>
       <p>Never feel like you're falling behind in life. We're all just figuring things out as we go (and honestly, nobody knows what they're doing anyway wkwkwk). Don't forget to give yourself credit for how far you've come and for the person you're becoming. Things don't always turn out the way we expect, but I hope you stay excited about what's next 🙌🏻✨</p>
@@ -179,12 +184,11 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&world.class
 
 var frames=document.querySelectorAll('.ph'),pending=frames.length,loaded=0;
 function settle(){if(--pending===0&&loaded>0)frames.forEach(function(f){if(!f.querySelector('img'))f.closest('.pol').classList.add('empty')})}
+function cands(n){var b=n.replace(/\.[^.]+$/,''),B=b.charAt(0).toUpperCase()+b.slice(1),x=['.jpg','.jpeg','.png','.JPG','.JPEG','.PNG','.webp'],o=[];[b,B].forEach(function(m){x.forEach(function(e){o.push(m+e)})});return o}
 function setImg(f,src){f.textContent='';var i=document.createElement('img');i.alt='';i.src=src;f.appendChild(i)}
 frames.forEach(function(f){
-  var probe=new Image();
-  probe.onload=function(){loaded++;setImg(f,probe.src);settle()};
-  probe.onerror=settle;
-  probe.src=f.dataset.src;
+  var list=cands(f.dataset.src),k=0;
+  (function next(){if(k>=list.length){settle();return}var probe=new Image();probe.onload=function(){loaded++;setImg(f,probe.src);settle()};probe.onerror=next;probe.src=list[k++]})();
   var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
   function pick(){inp.click()}
   f.addEventListener('click',pick);
